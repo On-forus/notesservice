@@ -1,0 +1,30 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: notesservice
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: admin
+    password: admin
+#  liquibase:
+#    change-log: db/changelog/changelog.xml
+  jpa:
+    show-sql: true
+    open-in-view: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        ddl-auto: update
+        format_sql: true
+        id:
+          new_generator_mappings: true
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
